@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOZ CYBERNETICS | Демонстрационный Концепт-Проект</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="KOZ CYBERNETICS — интерактивный концепт-проект цифровой студии. Демонстрация возможностей разработки высокопроизводительных веб-интерфейсов.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Outfit:wght@300;400;500;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body class="loading">
+
+    <!-- CRT Overlay effects -->
+    <div class="crt-overlay"></div>
+    <div class="crt-vignette"></div>
+    <div class="crt-scanlines"></div>
+
+    <!-- Mouse Glow Spotlight -->
+    <div class="spotlight" id="spotlight"></div>
+
+    <!-- Canvas for Matrix code rain -->
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- Preloader -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-content">
+            <div class="preloader-header">[ SYSTEM BOOT SEQUENCE INITIALIZING ]</div>
+            <div class="preloader-log" id="preloader-log"></div>
+            <div class="preloader-bar-container">
+                <div class="preloader-bar" id="preloader-bar"></div>
+            </div>
+            <div class="preloader-status">
+                <span class="pulse-dot"></span> CONNECTING TO GRID: <span id="preloader-pct">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Navbar -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">&lt;/&gt;</span>
+                <span class="logo-text">KOZ <span class="accent-cyan">CYBERNETICS</span></span>
+            </a>
+
+            <nav class="nav">
+                <a href="#about" class="nav-link">О концепте</a>
+                <a href="#effects" class="nav-link">Эффекты</a>
+                <a href="#contacts" class="nav-link">Связь</a>
+                <a href="#terminal-section" class="nav-link btn-nav-terminal">Terminal</a>
+            </nav>
+
+            <div class="system-status">
+                <span class="status-indicator"
+                    style="background-color: var(--accent-cyan); box-shadow: 0 0 6px var(--accent-cyan-glow);"></span>
+                <span class="status-text">MODE: SHOWCASE</span>
+            </div>
+
+            <button class="mobile-nav-toggle" aria-label="Toggle Navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero & Terminal Section -->
+        <section class="hero-section" id="terminal-section">
+            <div class="hero-grid">
+                <!-- Left Content -->
+                <div class="hero-content reveal">
+                    <div class="cyber-badge">CONCEPT DEMO // PORTFOLIO WORK #3</div>
+                    <h1 class="hero-title">
+                        ИНТЕРАКТИВНЫЕ <br>
+                        <span class="glow-text text-gradient">ЭФФЕКТЫ</span> И <br>
+                        ВЕБ-ИНТЕРФЕЙСЫ
+                    </h1>
+                    <p class="hero-description">
+                        Этот сайт — демонстрация возможностей фронтенд-разработки на чистом коде без библиотек. Оцените
+                        скорость загрузки, интерактивный ЭЛТ-терминал, звуковой синтезатор и глитчи.
+                    </p>
+                    <div class="hero-ctas">
+                        <a href="#effects" class="btn btn-primary">Запустить Эффекты</a>
+                        <a href="#about" class="btn btn-secondary">Подробнее о коде</a>
+                    </div>
+                    <div class="hero-tips">
+                        <span class="tip-icon">💡</span>
+                        <span class="tip-text">Попробуйте ввести команду <code class="cmd-shortcut">matrix</code> или
+                            <code class="cmd-shortcut">self-destruct</code> в терминале справа.</span>
+                    </div>
+                </div>
+
+                <!-- Right Terminal Emulator -->
+                <div class="terminal-wrapper reveal">
+                    <div class="terminal-window">
+                        <div class="terminal-bar">
+                            <div class="terminal-actions">
+                                <span class="action-btn red-btn"></span>
+                                <span class="action-btn yellow-btn"></span>
+                                <span class="action-btn green-btn"></span>
+                            </div>
+                            <div class="terminal-title">KOZ@cybernetics: ~ (bash)</div>
+                            <div class="terminal-actions-right">
+                                <span class="terminal-size">64 KB</span>
+                            </div>
+                        </div>
+                        <div class="terminal-body" id="terminal-body">
+                            <div class="terminal-output" id="terminal-output">
+                                <div class="system-line">Welcome to KOZ CYBERNETICS Showcase Terminal [v1.0.4]</div>
+                                <div class="system-line">Type <span class="accent-cyan">help</span> for a list of
+                                    available commands.</div>
+                                <br>
+                            </div>
+                            <div class="terminal-input-line">
+                                <span class="terminal-prompt">guest@cybernetics:~$</span>
+                                <input type="text" id="terminal-input" autofocus autocomplete="off" spellcheck="false"
+                                    aria-label="Terminal Input">
+                                <span class="terminal-cursor-emulator" id="cursor-emulator"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Advantages Section -->
+        <section class="about-section" id="about">
+            <div class="section-container">
+                <div class="section-header reveal">
+                    <span class="section-subtitle">// СТЕК ТЕХНОЛОГИЙ</span>
+                    <h2 class="section-title">ОТЛИЧИТЕЛЬНЫЕ ХАРАКТЕРИСТИКИ КОДА</h2>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-card reveal">
+                        <div class="card-icon">⚡</div>
+                        <h3 class="card-title">Нулевые зависимости</h3>
+                        <p class="card-text">
+                            Никаких сторонних фреймворков и библиотек. Только чистый JavaScript и нативные
+                            CSS-переменные. Это гарантирует максимальную плавность и мгновенный рендеринг.
+                        </p>
+                        <div class="card-corner top-left"></div>
+                        <div class="card-corner top-right"></div>
+                        <div class="card-corner bottom-left"></div>
+                        <div class="card-corner bottom-right"></div>
+                    </div>
+
+                    <div class="about-card reveal">
+                        <div class="card-icon">🎯</div>
+                        <h3 class="card-title">Геймификация UX</h3>
+                        <p class="card-text">
+                            Интерактивный опыт. Пример встроенного терминала демонстрирует, как игровые механики в вебе
+                            могут вовлекать посетителей и оригинально удерживать их интерес.
+                        </p>
+                        <div class="card-corner top-left"></div>
+                        <div class="card-corner top-right"></div>
+                        <div class="card-corner bottom-left"></div>
+                        <div class="card-corner bottom-right"></div>
+                    </div>
+
+                    <div class="about-card reveal">
+                        <div class="card-icon">👁️</div>
+                        <h3 class="card-title">Визуальный отклик</h3>
+                        <p class="card-text">
+                            Креативный UI-дизайн: мягкое слежение курсора (Spotlight glow), ЭЛТ-эффекты монитора и
+                            Canvas-эффект падающего дождя создают премиальный пользовательский опыт.
+                        </p>
+                        <div class="card-corner top-left"></div>
+                        <div class="card-corner top-right"></div>
+                        <div class="card-corner bottom-left"></div>
+                        <div class="card-corner bottom-right"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Effects Showcase Section -->
+        <section class="portfolio-section" id="effects">
+            <div class="section-container">
+                <div class="section-header reveal">
+                    <span class="section-subtitle">// ПУЛЬТ УПРАВЛЕНИЯ</span>
+                    <h2 class="section-title">ИНТЕРАКТИВНЫЕ ГЛИТЧ-ЭФФЕКТЫ</h2>
+                </div>
+
+                <div class="about-grid">
+                    <!-- Effect 1: Matrix Rain -->
+                    <div class="about-card reveal">
+                        <div class="card-icon">🟢</div>
+                        <h3 class="card-title">Цифровой дождь (Matrix)</h3>
+                        <p class="card-text">
+                            Разворачивает код-дождь на весь экран. В фоновом режиме эффект мягко прокручивается на
+                            заднем плане сайта, делая интерфейс «живым».
+                        </p>
+                        <button class="btn btn-outline cmd-trigger" data-cmd="matrix"
+                            style="margin-top: 20px; width: 100%;">Запустить Matrix</button>
+                        <div class="card-corner top-left"></div>
+                        <div class="card-corner top-right"></div>
+                        <div class="card-corner bottom-left"></div>
+                        <div class="card-corner bottom-right"></div>
+                    </div>
+
+                    <!-- Effect 2: Screen Glitch -->
+                    <div class="about-card reveal">
+                        <div class="card-icon">⚡</div>
+                        <h3 class="card-title">Симуляция сбоя (Glitch)</h3>
+                        <p class="card-text">
+                            Вызывает кратковременный глитч-эффект: искажение цветов, быстрое дрожание экрана и звуковые
+                            помехи синтезатора.
+                        </p>
+                        <button class="btn btn-outline cmd-trigger" data-cmd="glitch"
+                            style="margin-top: 20px; width: 100%;">Вызвать Glitch</button>
+                        <div class="card-corner top-left"></div>
+                        <div class="card-corner top-right"></div>
+                        <div class="card-corner bottom-left"></div>
+                        <div class="card-corner bottom-right"></div>
+                    </div>
+
+                    <!-- Effect 3: Self-Destruct / Reboot -->
+                    <div class="about-card reveal">
+                        <div class="card-icon">🚨</div>
+                        <h3 class="card-title">Аварийный сброс</h3>
+                        <p class="card-text">
+                            Запуск обратного отсчета с аудиосиреной, переходом экрана в аварийный красный режим и
+                            последующим визуальным взрывом системы с перезагрузкой.
+                        </p>
+                        <button class="btn btn-primary cmd-trigger" data-cmd="self-destruct"
+                            style="margin-top: 20px; width: 100%;">Self-Destruct</button>
+                        <div class="card-corner top-left"></div>
+                        <div class="card-corner top-right"></div>
+                        <div class="card-corner bottom-left"></div>
+                        <div class="card-corner bottom-right"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Contacts Section -->
+        <section class="contacts-section" id="contacts">
+            <div class="section-container">
+                <div class="contacts-box reveal">
+                    <div class="contacts-details">
+                        <span class="section-subtitle">// СВЯЗЬ</span>
+                        <h2 class="section-title">ОБСУДИТЬ РАЗРАБОТКУ</h2>
+                        <p class="contacts-desc">
+                            Понравилась реализация этого концепта? Вы можете связаться со мной, чтобы обсудить
+                            разработку подобных кастомных решений для вашего проекта.
+                        </p>
+                        <div class="contact-links">
+                            <div class="contact-item">
+                                <span class="contact-label">TELEGRAM:</span>
+                                <a href="https://t.me/k0zik" class="contact-value" target="_blank">@k0zik</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contacts-visual">
+                        <!-- 3D Interactive Cyber-Globe -->
+                        <div class="globe-container">
+                            <canvas id="globe-canvas"></canvas>
+                            <div class="globe-hud" id="globe-hud">
+                                <div class="hud-header">
+                                    <span class="hud-status">// GRID NODE LINK</span>
+                                    <button class="hud-close" id="hud-close">&times;</button>
+                                </div>
+                                <div class="hud-body">
+                                    <div class="hud-city" id="hud-city">Moscow</div>
+                                    <div class="hud-metrics">
+                                        <div class="hud-metric">
+                                            <span class="metric-label">TEMP:</span>
+                                            <span class="metric-val" id="hud-temp">--°C</span>
+                                        </div>
+                                        <div class="hud-metric">
+                                            <span class="metric-label">WIND:</span>
+                                            <span class="metric-val" id="hud-wind">-- m/s</span>
+                                        </div>
+                                        <div class="hud-metric">
+                                            <span class="metric-label">COND:</span>
+                                            <span class="metric-val" id="hud-cond">--</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-corner top-left"></div>
+                                <div class="card-corner top-right"></div>
+                                <div class="card-corner bottom-left"></div>
+                                <div class="card-corner bottom-right"></div>
+                            </div>
+                        </div>
+                        <div class="globe-controls"
+                            style="margin-top: 15px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; z-index: 10; position: relative;">
+                            <button class="btn btn-outline btn-globe-city" data-city="Moscow"
+                                style="padding: 4px 10px; font-size: 0.75rem;">Moscow</button>
+                            <button class="btn btn-outline btn-globe-city" data-city="London"
+                                style="padding: 4px 10px; font-size: 0.75rem;">London</button>
+                            <button class="btn btn-outline btn-globe-city" data-city="New York"
+                                style="padding: 4px 10px; font-size: 0.75rem;">New York</button>
+                            <button class="btn btn-outline btn-globe-city" data-city="Tokyo"
+                                style="padding: 4px 10px; font-size: 0.75rem;">Tokyo</button>
+                            <button class="btn btn-outline btn-globe-city" data-city="Sydney"
+                                style="padding: 4px 10px; font-size: 0.75rem;">Sydney</button>
+                        </div>
+                    </div>
+
+                    <div class="card-corner top-left"></div>
+                    <div class="card-corner top-right"></div>
+                    <div class="card-corner bottom-left"></div>
+                    <div class="card-corner bottom-right"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p class="footer-copy">© 2026 KOZ CYBERNETICS. Демонстрационный проект-портфолио.</p>
+            <p class="footer-note">Создано на чистом HTML/CSS/JS. Zero dependencies.</p>
+            <div class="footer-meta">PORTFOLIO PROTOCOL // GRID: ACTIVE</div>
+        </div>
+    </footer>
+
+    <!-- Core Logic JS -->
+    <script src="app.js"></script>
+</body>
+
+</html>
